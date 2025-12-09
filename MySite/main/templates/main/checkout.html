@@ -1,0 +1,223 @@
+{% extends 'main/base.html' %}
+{% load static %}
+{% load price_filters %}
+
+{% block content %}
+<!-- Hero Section - Checkout -->
+<div class="relative h-[40vh] w-full overflow-hidden">
+    <div class="absolute inset-0 z-0">
+        <img src="{% static 'assets/luxury_villa_hero.png' %}" alt=""
+            class="w-full h-full object-cover animate-ken-burns">
+        <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent"></div>
+    </div>
+    <div class="absolute inset-0 z-10 flex items-end">
+        <div class="w-full max-w-[1400px] mx-auto px-6 lg:px-12 pb-12 md:pb-16">
+            <div class="max-w-2xl">
+                <span class="block text-xs md:text-sm uppercase tracking-[0.3em] mb-4 text-white/80 animate-fade-up"
+                    style="animation-delay: 0.1s;">
+                    Hoàn Tất Đơn Hàng
+                </span>
+                <h1 class="text-4xl md:text-5xl lg:text-6xl font-serif font-normal text-white mb-4 leading-[1.1] animate-fade-up"
+                    style="animation-delay: 0.3s;">
+                    Thanh Toán
+                </h1>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Main Content -->
+<div class="max-w-[1400px] mx-auto px-6 lg:px-12 py-24">
+    <form method="POST" action="{% url 'checkout' %}" class="flex flex-col lg:flex-row gap-16">
+        {% csrf_token %}
+
+        <!-- Left Column - Form -->
+        <div class="lg:w-2/3">
+            <!-- Customer Information -->
+            <div class="mb-12" data-aos="fade-up">
+                <div class="flex items-center mb-8">
+                    <span
+                        class="w-10 h-10 bg-secondary text-white flex items-center justify-center text-sm font-serif mr-4">1</span>
+                    <h2 class="text-2xl font-serif text-primary">Thông Tin Khách Hàng</h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div>
+                        <label class="block text-xs uppercase tracking-widest text-gray-500 mb-3">Họ và tên đệm</label>
+                        <input type="text" name="first_name" value="{{ form_data.first_name|default:'' }}"
+                            class="w-full px-0 py-3 border-0 border-b border-gray-200 focus:outline-none focus:border-secondary text-primary placeholder-gray-400 font-light transition-colors bg-transparent"
+                            placeholder="Nguyễn Văn" required>
+                    </div>
+                    <div>
+                        <label class="block text-xs uppercase tracking-widest text-gray-500 mb-3">Tên</label>
+                        <input type="text" name="last_name" value="{{ form_data.last_name|default:'' }}"
+                            class="w-full px-0 py-3 border-0 border-b border-gray-200 focus:outline-none focus:border-secondary text-primary placeholder-gray-400 font-light transition-colors bg-transparent"
+                            placeholder="A" required>
+                    </div>
+                    <div class="md:col-span-2">
+                        <label class="block text-xs uppercase tracking-widest text-gray-500 mb-3">Địa chỉ Email</label>
+                        <input type="email" name="email"
+                            value="{% if user.is_authenticated %}{{ user.email }}{% else %}{{ form_data.email|default:'' }}{% endif %}"
+                            class="w-full px-0 py-3 border-0 border-b border-gray-200 focus:outline-none focus:border-secondary text-primary placeholder-gray-400 font-light transition-colors bg-transparent"
+                            placeholder="email@example.com" required>
+                    </div>
+                    <div class="md:col-span-2">
+                        <label class="block text-xs uppercase tracking-widest text-gray-500 mb-3">Số điện thoại</label>
+                        <input type="tel" name="phone" value="{{ form_data.phone|default:'' }}"
+                            class="w-full px-0 py-3 border-0 border-b border-gray-200 focus:outline-none focus:border-secondary text-primary placeholder-gray-400 font-light transition-colors bg-transparent"
+                            placeholder="0912 345 678" required>
+                    </div>
+                    <div class="md:col-span-2">
+                        <label class="block text-xs uppercase tracking-widest text-gray-500 mb-3">Địa chỉ</label>
+                        <input type="text" name="address" value="{{ form_data.address|default:'' }}"
+                            class="w-full px-0 py-3 border-0 border-b border-gray-200 focus:outline-none focus:border-secondary text-primary placeholder-gray-400 font-light transition-colors bg-transparent"
+                            placeholder="Số nhà, đường, phường/xã" required>
+                    </div>
+                </div>
+            </div>
+
+            {% if show_register_form %}
+            <!-- Quick Register Section (for guests) -->
+            <div class="mb-12 p-8 bg-accent border border-secondary/20" data-aos="fade-up" data-aos-delay="50">
+                <div class="flex items-center mb-6">
+                    <i class="fas fa-user-plus text-secondary text-xl mr-4"></i>
+                    <h3 class="text-xl font-serif text-primary">Đăng Ký Nhanh</h3>
+                </div>
+                <p class="text-gray-500 font-light text-sm mb-6">
+                    Tạo tài khoản để theo dõi đơn hàng và nhận ưu đãi đặc biệt. Hoặc
+                    <a href="{% url 'login' %}"
+                        class="text-secondary hover:text-primary transition border-b border-secondary">đăng nhập</a>
+                    nếu bạn đã có tài khoản.
+                </p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="md:col-span-2">
+                        <label class="block text-xs uppercase tracking-widest text-gray-500 mb-3">
+                            Mật khẩu <span class="text-secondary">*</span>
+                        </label>
+                        <input type="password" name="password"
+                            class="w-full px-0 py-3 border-0 border-b border-gray-200 focus:outline-none focus:border-secondary text-primary placeholder-gray-400 font-light transition-colors bg-transparent"
+                            placeholder="Nhập mật khẩu cho tài khoản mới" required>
+                    </div>
+                </div>
+                <input type="hidden" name="quick_register" value="1">
+            </div>
+            {% endif %}
+
+            <!-- Payment Method -->
+            <div data-aos="fade-up" data-aos-delay="100">
+                <div class="flex items-center mb-8">
+                    <span
+                        class="w-10 h-10 bg-secondary text-white flex items-center justify-center text-sm font-serif mr-4">2</span>
+                    <h2 class="text-2xl font-serif text-primary">Phương Thức Thanh Toán</h2>
+                </div>
+
+                <div class="space-y-4">
+                    <label
+                        class="group flex items-center p-6 border border-gray-200 cursor-pointer hover:border-secondary transition-colors bg-white">
+                        <input type="radio" name="payment" value="bank"
+                            class="h-4 w-4 text-secondary focus:ring-secondary border-gray-300" checked>
+                        <div class="ml-4 flex-grow flex justify-between items-center">
+                            <div>
+                                <span class="font-serif text-primary text-lg">Chuyển khoản ngân hàng</span>
+                                <p class="text-xs text-gray-400 mt-1">Thanh toán qua Internet Banking</p>
+                            </div>
+                            <i
+                                class="fas fa-university text-gray-300 text-xl group-hover:text-secondary transition"></i>
+                        </div>
+                    </label>
+
+                    <label
+                        class="group flex items-center p-6 border border-gray-200 cursor-pointer hover:border-secondary transition-colors bg-white">
+                        <input type="radio" name="payment" value="cash"
+                            class="h-4 w-4 text-secondary focus:ring-secondary border-gray-300">
+                        <div class="ml-4 flex-grow flex justify-between items-center">
+                            <div>
+                                <span class="font-serif text-primary text-lg">Thanh toán khi nhận hàng</span>
+                                <p class="text-xs text-gray-400 mt-1">Thanh toán bằng tiền mặt</p>
+                            </div>
+                            <i
+                                class="fas fa-money-bill-wave text-gray-300 text-xl group-hover:text-secondary transition"></i>
+                        </div>
+                    </label>
+
+                    <label
+                        class="group flex items-center p-6 border border-gray-200 cursor-pointer hover:border-secondary transition-colors bg-white">
+                        <input type="radio" name="payment" value="card"
+                            class="h-4 w-4 text-secondary focus:ring-secondary border-gray-300">
+                        <div class="ml-4 flex-grow flex justify-between items-center">
+                            <div>
+                                <span class="font-serif text-primary text-lg">Thẻ tín dụng / ghi nợ</span>
+                                <p class="text-xs text-gray-400 mt-1">Visa, Mastercard, JCB</p>
+                            </div>
+                            <div class="flex space-x-2 text-xl text-gray-300">
+                                <i class="fab fa-cc-visa group-hover:text-blue-500 transition"></i>
+                                <i class="fab fa-cc-mastercard group-hover:text-orange-500 transition"></i>
+                            </div>
+                        </div>
+                    </label>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Column - Order Summary -->
+        <div class="lg:w-1/3" data-aos="fade-left">
+            <div class="bg-accent p-10 sticky top-32">
+                <h3 class="font-serif text-2xl text-primary mb-8 pb-4 border-b border-gray-200">Đơn Hàng Của Bạn</h3>
+
+                <!-- Cart Items -->
+                <div class="space-y-6 mb-8">
+                    {% for item in cart_items %}
+                    <div class="flex justify-between items-start">
+                        <div class="flex-grow pr-4">
+                            <h4 class="font-serif text-primary mb-1">{{ item.product.name }}</h4>
+                            <span class="text-xs text-gray-400 uppercase tracking-wider">x{{ item.quantity }}</span>
+                        </div>
+                        <span class="font-serif text-secondary whitespace-nowrap">{{ item.sub_total|format_price }}
+                            ₫</span>
+                    </div>
+                    {% empty %}
+                    <div class="text-center py-8">
+                        <i class="fas fa-shopping-bag text-4xl text-gray-200 mb-4"></i>
+                        <p class="text-gray-400 font-light">Giỏ hàng trống</p>
+                    </div>
+                    {% endfor %}
+                </div>
+
+                <!-- Totals -->
+                <div class="space-y-4 py-6 border-t border-gray-200">
+                    <div class="flex justify-between text-gray-600 font-light">
+                        <span>Tạm tính</span>
+                        <span class="font-serif">{{ total|format_price }} ₫</span>
+                    </div>
+                    <div class="flex justify-between text-gray-600 font-light">
+                        <span>Phí vận chuyển</span>
+                        <span class="font-serif text-secondary">Miễn phí</span>
+                    </div>
+                </div>
+
+                <div class="border-t border-gray-200 pt-6 mb-8">
+                    <div class="flex justify-between items-center">
+                        <span class="text-primary font-serif text-lg">Tổng cộng</span>
+                        <span class="font-serif text-2xl text-secondary">{{ total|format_price }} ₫</span>
+                    </div>
+                </div>
+
+                <button type="submit"
+                    class="block w-full bg-primary text-white text-center py-4 text-xs uppercase tracking-[0.2em] hover:bg-secondary transition duration-300">
+                    Xác Nhận Đặt Hàng
+                </button>
+
+                <p class="text-[10px] text-center text-gray-400 mt-6 leading-relaxed">
+                    Bằng cách đặt hàng, bạn đồng ý với
+                    <a href="#" class="text-secondary hover:text-primary transition border-b border-secondary/50">Điều
+                        khoản dịch vụ</a>
+                    và
+                    <a href="#" class="text-secondary hover:text-primary transition border-b border-secondary/50">Chính
+                        sách bảo mật</a>
+                    của chúng tôi.
+                </p>
+            </div>
+        </div>
+    </form>
+</div>
+{% endblock %}

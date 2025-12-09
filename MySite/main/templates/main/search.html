@@ -1,0 +1,90 @@
+{% extends 'main/base.html' %}
+{% load static %}
+{% load price_filters %}
+
+{% block content %}
+<div class="relative bg-black py-32 md:py-40">
+    <div class="absolute inset-0 overflow-hidden opacity-40">
+        <img src="https://images.unsplash.com/photo-1564013799919-ab600027ffc6?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80"
+            class="w-full h-full object-cover">
+    </div>
+    <div class="relative max-w-[1400px] mx-auto px-6 lg:px-12 text-center text-white">
+        <h1 class="text-4xl md:text-5xl font-serif mb-6" data-aos="fade-up">Tìm kiếm</h1>
+        <p class="text-sm uppercase tracking-widest opacity-80 mb-12" data-aos="fade-up" data-aos-delay="100">Khám phá
+            ngôi nhà mơ ước của bạn</p>
+
+        <div class="bg-white p-8 max-w-5xl mx-auto" data-aos="fade-up" data-aos-delay="200">
+            <form method="get" action="{% url 'search' %}">
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+                    <div class="md:col-span-2 border-b border-gray-200 focus-within:border-black transition-colors">
+                        <label class="block text-xs uppercase tracking-widest text-gray-500 mb-2">Từ khóa</label>
+                        <input type="text" name="q" value="{{ keyword }}" placeholder="Nhập tên dự án, đường..."
+                            class="w-full py-2 text-sm text-black focus:outline-none placeholder-gray-400">
+                    </div>
+
+                    <div class="border-b border-gray-200 focus-within:border-black transition-colors">
+                        <label class="block text-xs uppercase tracking-widest text-gray-500 mb-2">Địa điểm</label>
+                        <select class="w-full py-2 text-sm text-black focus:outline-none bg-transparent">
+                            <option>Tất cả tỉnh thành</option>
+                            <option>Hồ Chí Minh</option>
+                            <option>Hà Nội</option>
+                        </select>
+                    </div>
+
+                    <div class="border-b border-gray-200 focus-within:border-black transition-colors">
+                        <label class="block text-xs uppercase tracking-widest text-gray-500 mb-2">Loại hình</label>
+                        <select class="w-full py-2 text-sm text-black focus:outline-none bg-transparent">
+                            <option>Tất cả</option>
+                            <option>Căn hộ</option>
+                            <option>Biệt thự</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="mt-8 pt-6 flex justify-center">
+                    <button type="submit"
+                        class="bg-black text-white px-12 py-4 text-xs uppercase tracking-[0.2em] hover:bg-secondary transition duration-300">
+                        Tìm kiếm
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div class="max-w-[1400px] mx-auto px-6 lg:px-12 py-24">
+    {% if products %}
+    <div class="flex items-center justify-between mb-12 border-b border-gray-100 pb-4">
+        <h3 class="text-xl font-serif text-primary">Kết quả ({{ products|length }})</h3>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12">
+        {% for product in products %}
+        <div class="group cursor-pointer" data-aos="fade-up">
+            <div class="relative overflow-hidden aspect-[4/3] mb-4">
+                <a href="{% url 'product_detail' product.id %}">
+                    <div
+                        class="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors duration-500 z-10">
+                    </div>
+                    <img src="/{{ product.image }}" alt="{{ product.name }}"
+                        class="w-full h-full object-cover transform transition duration-1000 group-hover:scale-105">
+                </a>
+            </div>
+            <div>
+                <h3 class="font-serif text-xl text-primary mb-1 group-hover:text-secondary transition">
+                    <a href="{% url 'product_detail' product.id %}">{{ product.name }}</a>
+                </h3>
+                <p class="text-gray-400 text-xs uppercase tracking-widest mb-2">Hồ Chí Minh</p>
+                <span class="block font-serif text-lg">{{ product.price|floatformat:0|format_price }} ₫</span>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="text-center py-24">
+        <h3 class="text-xl font-serif text-gray-900 mb-2">Không tìm thấy kết quả</h3>
+        <p class="text-gray-500 font-light">Vui lòng thử lại với từ khóa khác.</p>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

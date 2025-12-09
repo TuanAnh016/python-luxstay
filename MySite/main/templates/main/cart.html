@@ -1,0 +1,245 @@
+﻿{% extends 'main/base.html' %}
+{% load static %}
+{% load price_filters %}
+
+{% block content %}
+<div class="relative h-[40vh] w-full overflow-hidden">
+    <div class="absolute inset-0 z-0">
+        <img src="{% static 'assets/luxury_villa_hero.png' %}" alt="" class="w-full h-full object-cover animate-ken-burns">
+        <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent"></div>
+    </div>
+    <div class="absolute inset-0 z-10 flex items-end">
+        <div class="w-full max-w-[1400px] mx-auto px-6 lg:px-12 pb-12 md:pb-16">
+            <div class="max-w-2xl">
+                <span class="block text-xs md:text-sm uppercase tracking-[0.3em] mb-4 text-white/80 animate-fade-up" style="animation-delay: 0.1s;">Your Selection</span>
+                <h1 class="text-4xl md:text-5xl lg:text-6xl font-serif font-normal text-white mb-4 leading-[1.1] animate-fade-up" style="animation-delay: 0.3s;">Gio Hang</h1>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="max-w-[1400px] mx-auto px-6 lg:px-12 py-24">
+    {% if not cart_items %}
+    <div class="flex flex-col items-center justify-center py-20 text-center" data-aos="fade-up">
+        <i class="fas fa-shopping-bag text-6xl text-gray-200 mb-8"></i>
+        <h2 class="text-3xl font-serif text-primary mb-4">Gio hang cua ban dang trong</h2>
+        <p class="text-gray-500 font-light mb-8 max-w-md">Kham pha cac bat dong san doc quyen.</p>
+        <a href="{% url 'category' %}" class="inline-block border-b-2 border-primary pb-2 text-xs uppercase tracking-widest hover:text-secondary hover:border-secondary transition">Kham pha ngay</a>
+    </div>
+    {% else %}
+    <div class="flex flex-col md:flex-row justify-between items-end mb-16">
+        <div class="mb-8 md:mb-0">
+            <span class="block text-secondary text-xs uppercase tracking-luxury mb-4">Your Selection</span>
+            <h2 class="text-4xl md:text-5xl font-serif text-primary">San Pham Da Chon</h2>
+        </div>
+        <a href="{% url 'category' %}" class="group text-primary text-sm uppercase tracking-widest hover:text-secondary transition-colors duration-300 pb-2 border-b border-gray-200 hover:border-secondary">Tiep tuc xem</a>
+    </div>
+
+    <div class="flex flex-col lg:flex-row gap-16">
+        <div class="lg:w-2/3">
+            <div class="hidden md:grid grid-cols-12 gap-6 text-xs uppercase tracking-widest text-gray-400 border-b border-gray-200 pb-4 mb-8">
+                <div class="col-span-6">San pham</div>
+                <div class="col-span-2 text-center">Don gia</div>
+                <div class="col-span-2 text-center">So luong</div>
+                <div class="col-span-2 text-right">Tong</div>
+            </div>
+            
+            <div class="space-y-8" id="cart-items-container">
+                {% for cart_item in cart_items %}
+                <div class="group cart-item" data-product-id="{{ cart_item.product.id }}" data-aos="fade-up">
+                    <div class="flex flex-col md:grid grid-cols-12 gap-6 items-center border-b border-gray-100 pb-8">
+                        <div class="col-span-6 flex items-center w-full">
+                            <div class="relative overflow-hidden aspect-square w-28 h-28 bg-gray-100 mr-6 flex-shrink-0">
+                                <a href="{% url 'product_detail' cart_item.product.id %}" class="block h-full w-full">
+                                    <img src="/{{ cart_item.product.image }}" alt="" class="w-full h-full object-cover">
+                                </a>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-serif text-primary mb-2">
+                                    <a href="{% url 'product_detail' cart_item.product.id %}">{{ cart_item.product.name }}</a>
+                                </h3>
+                                <div class="flex items-center space-x-4 text-xs text-gray-500 uppercase tracking-wider mb-3">
+                                    <span>Ma: {{ cart_item.product.id }}</span>
+                                </div>
+                                <button
+                                    type="button"
+                                    onclick="removeCartItem('{{ cart_item.product.id }}')"
+                                    class="text-gray-400 text-xs uppercase tracking-widest hover:text-red-500 transition"
+                                >
+                                    Xoa
+                                </button>
+                            </div>
+                        </div>
+                        <div class="col-span-2 text-center w-full md:w-auto">
+                            <span
+                                class="font-serif text-lg text-primary item-price"
+                                data-price="{{ cart_item.product.price }}"
+                            >{{ cart_item.product.price|format_price }} d</span>
+                        </div>
+                        <div class="col-span-2 flex justify-center w-full md:w-auto">
+                            <div class="flex items-center border border-gray-200">
+                                <button
+                                    type="button"
+                                    onclick="decreaseQuantity('{{ cart_item.product.id }}')"
+                                    class="px-4 py-2 hover:bg-gray-50 transition text-lg font-medium"
+                                >-</button>
+                                <input
+                                    type="number"
+                                    min="1"
+                                    value="{{ cart_item.quantity }}"
+                                    class="quantity-input w-16 text-center border-x border-gray-200 py-2 text-sm font-medium focus:outline-none"
+                                    onchange="updateQuantity('{{ cart_item.product.id }}', this.value)"
+                                    onkeypress="if(event.key==='Enter'){updateQuantity('{{ cart_item.product.id }}', this.value)}"
+                                />
+                                <button
+                                    type="button"
+                                    onclick="increaseQuantity('{{ cart_item.product.id }}')"
+                                    class="px-4 py-2 hover:bg-gray-50 transition text-lg font-medium"
+                                >+</button>
+                            </div>
+                        </div>
+                        <div class="col-span-2 text-right w-full md:w-auto">
+                            <span class="font-serif text-xl text-secondary font-medium item-subtotal">{{ cart_item.sub_total|format_price }} d</span>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        
+        <div class="lg:w-1/3" data-aos="fade-left">
+            <div class="bg-accent p-10 sticky top-32">
+                <h3 class="font-serif text-2xl text-primary mb-8 pb-4 border-b border-gray-200">Tong Don Hang</h3>
+                <div class="space-y-4 mb-8">
+                    <div class="flex justify-between text-gray-600 font-light">
+                        <span>Tam tinh</span>
+                        <span class="font-serif" id="cart-total">{{ total|format_price }} d</span>
+                    </div>
+                    <div class="flex justify-between text-gray-600 font-light">
+                        <span>Thue VAT</span>
+                        <span class="font-serif" id="cart-tax">{{ tax|format_price }} d</span>
+                    </div>
+                </div>
+                <div class="border-t border-gray-200 pt-6 mb-8">
+                    <div class="flex justify-between items-center">
+                        <span class="text-primary font-serif text-lg">Tong cong</span>
+                        <span class="font-serif text-2xl text-secondary" id="cart-grand-total">{{ grand_total|format_price }} d</span>
+                    </div>
+                </div>
+                <a href="{% url 'checkout' %}" class="block w-full bg-primary text-white text-center py-4 text-xs uppercase tracking-[0.2em] hover:bg-secondary transition duration-300">Tien hanh thanh toan</a>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+</div>
+
+<script>
+    function formatPrice(price) {
+        return price.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+    }
+
+    function updateUI(data, productId) {
+        if (productId) {
+            const item = document.querySelector(`.cart-item[data-product-id="${productId}"]`);
+            if (item) {
+                item.querySelector('.quantity-input').value = data.quantity;
+                item.querySelector('.item-subtotal').textContent = formatPrice(Math.round(data.sub_total)) + ' d';
+            }
+        }
+        document.getElementById('cart-total').textContent = formatPrice(Math.round(data.total)) + ' d';
+        document.getElementById('cart-tax').textContent = formatPrice(Math.round(data.tax)) + ' d';
+        document.getElementById('cart-grand-total').textContent = formatPrice(Math.round(data.grand_total)) + ' d';
+    }
+
+    function increaseQuantity(productId) {
+        fetch(`/api/cart/add/${productId}/`, {
+            method: 'GET',
+            headers: {
+                'X-Requested-With': 'XMLHttpRequest'
+            }
+        })
+        .then(r => r.json())
+        .then(data => {
+            if (data.success) {
+                updateUI(data, productId);
+            } else {
+                alert('Loi: ' + data.error);
+            }
+        })
+        .catch(e => console.error(e));
+    }
+
+    function decreaseQuantity(productId) {
+        fetch(`/api/cart/remove/${productId}/`, {
+            method: 'GET',
+            headers: {
+                'X-Requested-With': 'XMLHttpRequest'
+            }
+        })
+        .then(r => r.json())
+        .then(data => {
+            if (data.success) {
+                if (data.deleted) {
+                    document.querySelector(`.cart-item[data-product-id="${productId}"]`).remove();
+                    if (document.querySelectorAll('.cart-item').length === 0) {
+                        location.reload();
+                    }
+                } else {
+                    updateUI(data, productId);
+                }
+            } else {
+                alert('Loi: ' + data.error);
+            }
+        })
+        .catch(e => console.error(e));
+    }
+
+    function updateQuantity(productId, quantity) {
+        quantity = parseInt(quantity);
+        if (quantity < 1) quantity = 1;
+        fetch(`/api/cart/update/${productId}/`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-Requested-With': 'XMLHttpRequest'
+            },
+            body: JSON.stringify({
+                quantity: quantity
+            })
+        })
+        .then(r => r.json())
+        .then(data => {
+            if (data.success) {
+                updateUI(data, productId);
+            } else {
+                alert('Loi: ' + data.error);
+            }
+        })
+        .catch(e => console.error(e));
+    }
+
+    function removeCartItem(productId) {
+        if (confirm('Ban co chac muon xoa san pham nay?')) {
+            fetch(`/api/cart/delete/${productId}/`, {
+                method: 'GET',
+                headers: {
+                    'X-Requested-With': 'XMLHttpRequest'
+                }
+            })
+            .then(r => r.json())
+            .then(data => {
+                if (data.success) {
+                    document.querySelector(`.cart-item[data-product-id="${productId}"]`).remove();
+                    updateUI(data, null);
+                    if (document.querySelectorAll('.cart-item').length === 0) {
+                        location.reload();
+                    }
+                } else {
+                    alert('Loi: ' + data.error);
+                }
+            })
+            .catch(e => console.error(e));
+        }
+    }
+</script>
+{% endblock %}

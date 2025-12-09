@@ -1,0 +1,6 @@
+static/assets/villa_canh_bien.png
+static/assets/penthouse_city_view.png
+static/assets/tropical_garden_villa.png
+static/assets/luxury_studio_apartment.png
+static/assets/classic_townhouse.png
+static/assets/hilltop_villa.png

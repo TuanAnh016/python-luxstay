@@ -1,0 +1,121 @@
+﻿{% extends 'main/base.html' %}
+{% load static %}
+
+{% block content %}
+<!-- Hero Section - Four Seasons Style (synced with home) -->
+<div class="relative h-[60vh] w-full overflow-hidden">
+    <!-- Background Image with Ken Burns Effect -->
+    <div class="absolute inset-0 z-0">
+        <img src="{% static 'assets/luxury_villa_hero.png' %}" alt=""
+            class="w-full h-full object-cover animate-ken-burns">
+        <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent"></div>
+    </div>
+
+    <!-- Hero Content - Left Aligned, Bottom Position -->
+    <div class="absolute inset-0 z-10 flex items-end">
+        <div class="w-full max-w-[1400px] mx-auto px-6 lg:px-12 pb-16 md:pb-20">
+            <div class="max-w-2xl">
+                <span class="block text-xs md:text-sm uppercase tracking-[0.3em] mb-4 text-white/80 animate-fade-up"
+                    style="animation-delay: 0.1s;">
+                    Exclusive Collection
+                </span>
+                <h1 class="text-4xl md:text-5xl lg:text-6xl font-serif font-normal text-white mb-6 leading-[1.1] animate-fade-up"
+                    style="animation-delay: 0.3s;">
+                    Bộ Sưu Tập
+                </h1>
+                <p class="text-white/80 font-light text-lg animate-fade-up" style="animation-delay: 0.5s;">
+                    Khám phá không gian sống hoàn hảo
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Categories Section (synced with home style) -->
+<div class="max-w-[1400px] mx-auto px-6 lg:px-12 py-32">
+    <div class="flex flex-col md:flex-row justify-between items-end mb-20">
+        <div class="mb-8 md:mb-0">
+            <span class="block text-secondary text-xs uppercase tracking-luxury mb-4">Khám Phá Danh Mục</span>
+            <h2 class="text-4xl md:text-5xl font-serif text-primary">Bộ Sưu Tập</h2>
+        </div>
+    </div>
+
+    <!-- Categories Grid -->
+    <div class="w-full">
+        {% if categories %}
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {% for category in categories %}
+            <div class="group cursor-pointer" data-aos="fade-up" data-aos-delay="{{ forloop.counter0|add:1 }}00">
+                <!-- Image Wrapper -->
+                <div class="relative overflow-hidden aspect-[4/3] mb-6 bg-gray-100">
+                    <a href="{% url 'category_detail' category.id %}" class="block h-full w-full">
+                        {% if category.image %}
+                        <img src="{{ category.image }}" alt="{{ category.name }}"
+                            class="w-full h-full object-cover transform group-hover:scale-105 transition duration-[1.5s] ease-out">
+                        {% else %}
+                        <div
+                            class="w-full h-full bg-gradient-to-br from-gray-200 to-gray-300 flex items-center justify-center">
+                            <i class="fas fa-image text-gray-400 text-4xl"></i>
+                        </div>
+                        {% endif %}
+                    </a>
+                    <!-- Overlay on hover -->
+                    <div
+                        class="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                    </div>
+                    <!-- Category badge -->
+                    <div
+                        class="absolute top-4 left-4 bg-white/90 backdrop-blur px-4 py-2 text-[10px] uppercase tracking-widest text-primary">
+                        {{ category.name }}
+                    </div>
+                </div>
+
+                <!-- Content -->
+                <div class="text-center md:text-left">
+                    <h3
+                        class="text-2xl font-serif text-primary mb-3 group-hover:text-secondary transition-colors duration-300">
+                        <a href="{% url 'category_detail' category.id %}">{{ category.name }}</a>
+                    </h3>
+                    {% if category.description %}
+                    <p class="text-gray-500 font-light text-sm line-clamp-2 leading-relaxed mb-4">
+                        {{ category.description }}
+                    </p>
+                    {% endif %}
+                    <a href="{% url 'category_detail' category.id %}"
+                        class="inline-flex items-center text-xs uppercase tracking-widest text-secondary hover:text-primary transition-colors duration-300">
+                        Xem sản phẩm
+                        <i class="fas fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+        {% else %}
+        <div class="flex flex-col items-center justify-center py-20 text-center">
+            <i class="fas fa-folder-open text-gray-300 text-6xl mb-6"></i>
+            <h3 class="text-xl font-serif text-gray-400 mb-4">Hiện tại chưa có danh mục nào.</h3>
+            <a href="{% url 'home' %}" class="text-secondary text-sm uppercase tracking-widest hover:underline">
+                Quay về Trang chủ
+            </a>
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+<!-- Newsletter Section (synced with home) -->
+<section class="py-32 bg-accent">
+    <div class="max-w-xl mx-auto px-6 text-center" data-aos="fade-up">
+        <h2 class="font-serif text-3xl text-primary mb-4">Nhận Thông Tin Mới Nhất</h2>
+        <p class="text-gray-500 mb-10 font-light">Đăng ký để nhận thông tin về các bất động sản độc quyền.</p>
+        <form
+            class="flex flex-col md:flex-row gap-0 border-b border-primary pb-2 focus-within:border-secondary transition-colors duration-300">
+            <input type="email" placeholder="Địa chỉ Email"
+                class="flex-grow bg-transparent focus:outline-none text-center md:text-left py-2 placeholder-gray-400 font-light">
+            <button type="button"
+                class="uppercase text-xs font-bold tracking-widest hover:text-secondary transition py-2 px-4">Đăng
+                ký</button>
+        </form>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,140 @@
+{% extends 'main/base.html' %}
+{% load static %}
+{% load price_filters %}
+
+{% block content %}
+<!-- Hero Section -->
+<div class="relative h-[40vh] w-full overflow-hidden">
+    <div class="absolute inset-0 z-0">
+        <img src="{% static 'assets/luxury_villa_hero.png' %}" alt=""
+            class="w-full h-full object-cover animate-ken-burns">
+        <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent"></div>
+    </div>
+    <div class="absolute inset-0 z-10 flex items-end">
+        <div class="w-full max-w-[1400px] mx-auto px-6 lg:px-12 pb-12 md:pb-16">
+            <div class="max-w-2xl">
+                <span class="block text-xs md:text-sm uppercase tracking-[0.3em] mb-4 text-white/80 animate-fade-up"
+                    style="animation-delay: 0.1s;">
+                    Tài Khoản
+                </span>
+                <h1 class="text-4xl md:text-5xl lg:text-6xl font-serif font-normal text-white mb-4 leading-[1.1] animate-fade-up"
+                    style="animation-delay: 0.3s;">
+                    Đơn Hàng Của Tôi
+                </h1>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Orders List -->
+<div class="max-w-[1400px] mx-auto px-6 lg:px-12 py-24">
+    {% if orders_data %}
+    <div class="space-y-8">
+        {% for item in orders_data %}
+        <div class="bg-white border border-gray-100 shadow-sm hover:shadow-md transition-shadow duration-300"
+            data-aos="fade-up" data-aos-delay="{{ forloop.counter0 }}00">
+            <!-- Order Header -->
+            <div
+                class="flex flex-col md:flex-row md:items-center justify-between p-6 border-b border-gray-100 bg-accent">
+                <div class="flex items-center space-x-4 mb-4 md:mb-0">
+                    <div class="w-12 h-12 bg-secondary/10 flex items-center justify-center">
+                        <i class="fas fa-receipt text-secondary text-lg"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-serif text-xl text-primary">{{ item.order.code|default:"Đơn hàng" }}</h3>
+                        <p class="text-xs text-gray-500 uppercase tracking-wider">{{ item.item_count }} sản phẩm</p>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-6">
+                    <!-- Status Badge -->
+                    <span class="inline-flex items-center px-4 py-2 text-xs uppercase tracking-widest
+                        {% if item.order.status == 'Hoàn thành' %}
+                            bg-green-50 text-green-600
+                        {% elif item.order.status == 'Đang giao' %}
+                            bg-blue-50 text-blue-600
+                        {% elif item.order.status == 'Hủy' %}
+                            bg-red-50 text-red-600
+                        {% else %}
+                            bg-yellow-50 text-yellow-600
+                        {% endif %}">
+                        <span class="w-2 h-2 rounded-full mr-2
+                            {% if item.order.status == 'Hoàn thành' %}
+                                bg-green-500
+                            {% elif item.order.status == 'Đang giao' %}
+                                bg-blue-500
+                            {% elif item.order.status == 'Hủy' %}
+                                bg-red-500
+                            {% else %}
+                                bg-yellow-500
+                            {% endif %}"></span>
+                        {{ item.order.status|default:"Chờ xử lý" }}
+                    </span>
+                    <span class="font-serif text-xl text-secondary">{{ item.total|format_price }} ₫</span>
+                </div>
+            </div>
+
+            <!-- Order Items -->
+            <div class="p-6">
+                <div class="space-y-4">
+                    {% for detail in item.details %}
+                    <div class="flex items-center justify-between py-3 border-b border-gray-50 last:border-0">
+                        <div class="flex items-center space-x-4">
+                            {% if detail.product.image %}
+                            <div class="w-16 h-16 bg-gray-100 overflow-hidden">
+                                <img src="/{{ detail.product.image }}" alt="{{ detail.product.name }}"
+                                    class="w-full h-full object-cover">
+                            </div>
+                            {% else %}
+                            <div class="w-16 h-16 bg-gray-100 flex items-center justify-center">
+                                <i class="fas fa-image text-gray-300"></i>
+                            </div>
+                            {% endif %}
+                            <div>
+                                <h4 class="font-serif text-primary">{{ detail.product.name }}</h4>
+                                <p class="text-xs text-gray-400">x{{ detail.quanlity }}</p>
+                            </div>
+                        </div>
+                        <span class="font-light text-gray-600">{{ detail.price|format_price }} ₫</span>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    {% else %}
+    <!-- Empty State -->
+    <div class="flex flex-col items-center justify-center py-24 text-center" data-aos="fade-up">
+        <div class="w-24 h-24 bg-accent rounded-full flex items-center justify-center mb-8">
+            <i class="fas fa-shopping-bag text-secondary text-3xl"></i>
+        </div>
+        <h2 class="font-serif text-3xl text-primary mb-4">Chưa Có Đơn Hàng</h2>
+        <p class="text-gray-500 font-light mb-8 max-w-md">
+            Bạn chưa có đơn hàng nào. Hãy khám phá bộ sưu tập của chúng tôi và đặt hàng ngay!
+        </p>
+        <a href="{% url 'category' %}"
+            class="inline-flex items-center px-8 py-4 bg-primary text-white text-xs uppercase tracking-[0.2em] hover:bg-secondary transition duration-300">
+            <i class="fas fa-compass mr-3"></i>
+            Khám Phá Ngay
+        </a>
+    </div>
+    {% endif %}
+</div>
+
+<!-- Newsletter Section -->
+<section class="py-32 bg-accent">
+    <div class="max-w-xl mx-auto px-6 text-center" data-aos="fade-up">
+        <h2 class="font-serif text-3xl text-primary mb-4">Nhận Thông Tin Mới Nhất</h2>
+        <p class="text-gray-500 mb-10 font-light">Đăng ký để nhận thông tin về các bất động sản độc quyền.</p>
+        <form
+            class="flex flex-col md:flex-row gap-0 border-b border-primary pb-2 focus-within:border-secondary transition-colors duration-300">
+            <input type="email" placeholder="Địa chỉ Email"
+                class="flex-grow bg-transparent focus:outline-none text-center md:text-left py-2 placeholder-gray-400 font-light">
+            <button type="button"
+                class="uppercase text-xs font-bold tracking-widest hover:text-secondary transition py-2 px-4">Đăng
+                ký</button>
+        </form>
+    </div>
+</section>
+{% endblock %}

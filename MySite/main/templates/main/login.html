@@ -1,0 +1,120 @@
+{% extends 'main/base.html' %}
+{% load static %}
+
+{% block content %}
+<!-- Full Screen Login - Luxury Style -->
+<div class="min-h-screen flex">
+    <!-- Left Side - Hero Image -->
+    <div class="hidden lg:flex lg:w-1/2 relative overflow-hidden">
+        <img src="{% static 'assets/luxury_villa_hero.png' %}" alt=""
+            class="absolute inset-0 w-full h-full object-cover animate-ken-burns">
+        <div class="absolute inset-0 bg-gradient-to-r from-black/60 via-black/40 to-transparent"></div>
+
+        <!-- Branding on Image -->
+        <div class="absolute inset-0 flex flex-col justify-between p-12 z-10">
+            <div>
+                <a href="{% url 'home' %}" class="font-serif text-4xl font-bold tracking-tight text-white">
+                    LUX<span class="font-light">ESTATE</span>
+                </a>
+            </div>
+            <div class="max-w-md animate-fade-up">
+                <span class="block text-xs uppercase tracking-[0.3em] mb-4 text-white/60">Chào mừng trở lại</span>
+                <h2 class="text-4xl font-serif text-white mb-4 leading-tight">Khám Phá Cuộc Sống Đẳng Cấp</h2>
+                <p class="text-white/70 font-light leading-relaxed">
+                    Đăng nhập để quản lý tài sản và trải nghiệm những bất động sản cao cấp nhất.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Right Side - Form -->
+    <div class="w-full lg:w-1/2 flex items-center justify-center bg-white px-6 py-12 lg:px-16">
+        <div class="w-full max-w-md">
+            <!-- Mobile Logo -->
+            <div class="lg:hidden text-center mb-12">
+                <a href="{% url 'home' %}" class="font-serif text-3xl font-bold tracking-tight text-primary">
+                    LUX<span class="font-light">ESTATE</span>
+                </a>
+            </div>
+
+            <!-- Header -->
+            <div class="mb-10">
+                <span class="block text-secondary text-xs uppercase tracking-luxury mb-4">Tài khoản</span>
+                <h1 class="text-3xl lg:text-4xl font-serif text-primary mb-3">Đăng Nhập</h1>
+                <p class="text-gray-500 font-light">
+                    Chưa có tài khoản?
+                    <a href="{% url 'register' %}"
+                        class="text-secondary hover:text-primary transition border-b border-secondary pb-0.5">
+                        Đăng ký ngay
+                    </a>
+                </p>
+            </div>
+
+            <!-- Form -->
+            <form class="space-y-6" method="POST" action="">
+                {% csrf_token %}
+
+                <div>
+                    <label for="email" class="block text-xs uppercase tracking-widest text-gray-500 mb-2">Email</label>
+                    <input id="email" name="email" type="email" required
+                        class="w-full px-0 py-3 border-0 border-b border-gray-200 focus:outline-none focus:border-secondary text-primary placeholder-gray-400 font-light transition-colors"
+                        placeholder="your@email.com">
+                </div>
+
+                <div>
+                    <label for="password" class="block text-xs uppercase tracking-widest text-gray-500 mb-2">Mật
+                        khẩu</label>
+                    <input id="password" name="password" type="password" required
+                        class="w-full px-0 py-3 border-0 border-b border-gray-200 focus:outline-none focus:border-secondary text-primary placeholder-gray-400 font-light transition-colors"
+                        placeholder="••••••••">
+                </div>
+
+                <div class="flex items-center justify-between pt-2">
+                    <div class="flex items-center">
+                        <input id="remember-me" type="checkbox"
+                            class="h-4 w-4 text-secondary focus:ring-secondary border-gray-300 rounded-none">
+                        <label for="remember-me" class="ml-2 block text-sm text-gray-600 font-light">
+                            Ghi nhớ đăng nhập
+                        </label>
+                    </div>
+
+                    <a href="#" class="text-sm text-secondary hover:text-primary transition font-light">
+                        Quên mật khẩu?
+                    </a>
+                </div>
+
+                <div class="pt-4">
+                    <button type="submit"
+                        class="w-full py-4 bg-primary text-white text-xs uppercase tracking-[0.2em] font-medium hover:bg-secondary transition duration-300">
+                        Đăng Nhập
+                    </button>
+                </div>
+
+                <!-- Divider -->
+                <div class="relative my-8">
+                    <div class="absolute inset-0 flex items-center">
+                        <div class="w-full border-t border-gray-200"></div>
+                    </div>
+                    <div class="relative flex justify-center">
+                        <span class="px-4 bg-white text-xs uppercase tracking-widest text-gray-400">Hoặc</span>
+                    </div>
+                </div>
+
+                <!-- Social Login -->
+                <div class="grid grid-cols-2 gap-4">
+                    <button type="button"
+                        class="flex items-center justify-center py-3 border border-gray-200 text-gray-600 hover:border-secondary hover:text-secondary transition duration-300">
+                        <i class="fab fa-google text-lg"></i>
+                        <span class="ml-2 text-xs uppercase tracking-wider">Google</span>
+                    </button>
+                    <button type="button"
+                        class="flex items-center justify-center py-3 border border-gray-200 text-gray-600 hover:border-secondary hover:text-secondary transition duration-300">
+                        <i class="fab fa-facebook-f text-lg"></i>
+                        <span class="ml-2 text-xs uppercase tracking-wider">Facebook</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
